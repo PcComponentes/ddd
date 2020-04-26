@@ -1,9 +1,4 @@
 <?php
-/**
- * This disaster was designed by
- *
- * @author Juan G. Rodríguez Carrión <>
- */
 declare(strict_types=1);
 
 namespace PcComponentes\Ddd\Util;
