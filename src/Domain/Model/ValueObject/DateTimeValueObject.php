@@ -37,6 +37,11 @@ class DateTimeValueObject extends \DateTimeImmutable implements ValueObject
 
     final public function jsonSerialize(): string
     {
+        return $this->value();
+    }
+
+    final public function value(): string
+    {
         return $this->format(\DATE_ATOM);
     }
 }
