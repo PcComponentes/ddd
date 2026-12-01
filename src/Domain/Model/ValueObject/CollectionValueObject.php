@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class CollectionValueObject implements \Iterator, \Countable, ValueObject
 {
-    private array $items;
-
-    final private function __construct(array $items)
+    final private function __construct(private array $items)
     {
-        $this->items = $items;
     }
 
     public static function from(array $items): static

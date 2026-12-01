@@ -7,9 +7,11 @@ use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 
 abstract class AggregateRoot implements \JsonSerializable
 {
+    // phpcs:disable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Preserve native serialization order.
     private Uuid $aggregateId;
     private array $events;
     private int $aggregateVersion;
+    // phpcs:enable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion
 
     final protected function __construct(Uuid $aggregateId, int $aggregateVersion = 0)
     {

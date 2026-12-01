@@ -19,13 +19,8 @@ final class AggregateMessageStreamDeserializer implements AggregateMessageUnseri
         'U.u' => 6,
     ];
 
-    private MessageMappingRegistry $registry;
-    private string $occurredOnFormat;
-
-    public function __construct(MessageMappingRegistry $registry, string $occurredOnFormat = 'U')
+    public function __construct(private MessageMappingRegistry $registry, private string $occurredOnFormat = 'U')
     {
-        $this->registry = $registry;
-        $this->occurredOnFormat = $occurredOnFormat;
     }
 
     public function unserialize($message): AggregateMessage

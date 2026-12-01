@@ -8,11 +8,8 @@ use PcComponentes\Ddd\Util\Message\Serialization\AggregateMessageSerializable;
 
 final class AggregateMessageJsonApiSerializable implements AggregateMessageSerializable
 {
-    private string $occurredOnFormat;
-
-    public function __construct(string $occurredOnFormat = 'U')
+    public function __construct(private string $occurredOnFormat = 'U')
     {
-        $this->occurredOnFormat = $occurredOnFormat;
     }
 
     public function serialize(AggregateMessage $message)

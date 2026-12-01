@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class StringValueObject implements ValueObject
 {
-    private string $value;
-
-    final private function __construct(string $value)
+    final private function __construct(private string $value)
     {
-        $this->value = $value;
     }
 
     public static function from(string $value): static

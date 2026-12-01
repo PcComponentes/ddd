@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class FloatValueObject implements ValueObject
 {
-    private float $value;
-
-    final private function __construct(float $value)
+    final private function __construct(private float $value)
     {
-        $this->value = $value;
     }
 
     public static function from(float $value): static

@@ -7,8 +7,10 @@ use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 
 abstract class Message implements \JsonSerializable
 {
+    // phpcs:disable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Assign properties after payload validation.
     private Uuid $messageId;
     private array $payload;
+    // phpcs:enable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion
 
     protected function __construct(Uuid $messageId, array $payload)
     {
