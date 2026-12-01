@@ -5,5 +5,12 @@
         <exclude name="SlevomatCodingStandard.PHP.DisallowReference.DisallowedPassingByReference" />
         <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators.DisallowedEqualOperator" />
         <exclude name="Squiz.WhiteSpace.ScopeKeywordSpacing.Incorrect" />
+        <!-- Keep the existing rules for class design and formatting during the dependency update. -->
+        <exclude name="SlevomatCodingStandard.Classes.ModernClassNameReference.ClassNameReferencedViaFunctionCall" />
+        <exclude name="SlevomatCodingStandard.Classes.RequireAbstractOrFinal.ClassNeitherAbstractNorFinal" />
+        <exclude name="SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion.RequiredConstructorPropertyPromotion" />
+        <exclude name="SlevomatCodingStandard.Classes.RequireSelfReference.RequiredSelfReference" />
+        <exclude name="SlevomatCodingStandard.Functions.RequireTrailingCommaInDeclaration.MissingTrailingComma" />
+        <exclude name="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint.MissingNativeTypeHint" />
     </rule>
 </ruleset>

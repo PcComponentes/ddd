@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\CollectionValueObject;
+use PcComponentes\Ddd\Domain\Model\ValueObject\FloatValueObject;
 use PHPUnit\Framework\TestCase;
 
 class CollectionValueObjectTest extends TestCase
@@ -129,12 +130,12 @@ class CollectionValueObjectTest extends TestCase
             [['1', '1', '1', '4'], ['4', '1', '1', '1']],
             [
                 [
-                    FloatValueObjectTested::from(1.1),
-                    FloatValueObjectTested::from(6.0),
+                    FloatValueObject::from(1.1),
+                    FloatValueObject::from(6.0),
                 ],
                 [
-                    FloatValueObjectTested::from(1.1),
-                    FloatValueObjectTested::from(6.0),
+                    FloatValueObject::from(1.1),
+                    FloatValueObject::from(6.0),
                 ],
             ],
             [[$objet1, $objet2], [$objet1, $objet2]],
@@ -170,12 +171,12 @@ class CollectionValueObjectTest extends TestCase
             [['1', '1', '4', '4'], ['4', '1', '1', '1']],
             [
                 [
-                    FloatValueObjectTested::from(1.1),
-                    FloatValueObjectTested::from(6.0),
+                    FloatValueObject::from(1.1),
+                    FloatValueObject::from(6.0),
                 ],
                 [
-                    FloatValueObjectTested::from(1.3),
-                    FloatValueObjectTested::from(6.0),
+                    FloatValueObject::from(1.3),
+                    FloatValueObject::from(6.0),
                 ],
             ],
         ];
