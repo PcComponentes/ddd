@@ -22,14 +22,14 @@ class FloatValueObject implements ValueObject
         return $this->value;
     }
 
-    public function equalTo(FloatValueObject $other): bool
+    public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $other->value === $this->value;
+        return static::class === $other::class && $other->value === $this->value;
     }
 
-    public function isBiggerThan(FloatValueObject $other): bool
+    public function isBiggerThan(self $other): bool
     {
-        return static::class === \get_class($other) && $this->value > $other->value;
+        return static::class === $other::class && $this->value > $other->value;
     }
 
     final public function jsonSerialize(): float

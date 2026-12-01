@@ -82,7 +82,7 @@ class CollectionValueObject implements \Iterator, \Countable, ValueObject
 
     public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $this->items == $other->items;
+        return static::class === $other::class && $this->items == $other->items;
     }
 
     public function equivalentTo(self $other): bool

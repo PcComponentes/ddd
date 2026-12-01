@@ -18,7 +18,7 @@ abstract class AggregateMessage extends Message
         AggregateId $aggregateId,
         int $aggregateVersion,
         DateTimeValueObject $occurredOn,
-        array $payload
+        array $payload,
     ) {
         parent::__construct($messageId, $payload);
 
@@ -32,7 +32,7 @@ abstract class AggregateMessage extends Message
         AggregateId $aggregateId,
         DateTimeValueObject $occurredOn,
         array $payload,
-        int $aggregateVersion = 0
+        int $aggregateVersion = 0,
     ): static {
         $message = new static($messageId, $aggregateId, $aggregateVersion, $occurredOn, $payload);
         $message->assertPayload();

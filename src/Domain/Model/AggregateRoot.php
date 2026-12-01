@@ -80,7 +80,7 @@ abstract class AggregateRoot implements \JsonSerializable
                 );
             }
 
-            $class = \explode('\\', \get_class($event));
+            $class = \explode('\\', $event::class);
             $className = \end($class);
             $method = 'apply' . $className;
             $this->$method($event);

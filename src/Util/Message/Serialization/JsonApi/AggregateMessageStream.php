@@ -18,7 +18,7 @@ final class AggregateMessageStream
         float $occurredOn,
         string $messageName,
         int $aggregateVersion,
-        string $payload
+        string $payload,
     ) {
         $this->messageId = $messageId;
         $this->aggregateId = $aggregateId;

@@ -13,7 +13,7 @@ use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
 
 final class AggregateMessageStreamDeserializer implements AggregateMessageUnserializable
 {
-    private const FORMAT_DECIMALS = [
+    private const array FORMAT_DECIMALS = [
         'U' => 0,
         'U.v' => 3,
         'U.u' => 6,
