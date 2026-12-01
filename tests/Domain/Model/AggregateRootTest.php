@@ -6,13 +6,12 @@ namespace PcComponentes\Ddd\Tests\Domain\Model;
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeValueObject;
 use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class AggregateRootTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_data_when_ask_to_launch_event_then_return_expected_info()
     {
         $aggregateId = Uuid::v4();
@@ -38,9 +37,7 @@ class AggregateRootTest extends TestCase
         $this->assertEquals($aggregateVersion + 1, $aggregateRoot->aggregateVersion());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_unexpected_id_when_ask_to_launch_event_then_return_expected_info()
     {
         $aggregateId = Uuid::v4();
@@ -63,9 +60,7 @@ class AggregateRootTest extends TestCase
         $aggregateRoot->doAction($event);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_collection_of_events_when_reconstitute_then_return_expected_info()
     {
         $aggregateId = Uuid::v4();
@@ -86,9 +81,7 @@ class AggregateRootTest extends TestCase
         $this->assertEquals($aggregateVersion, $aggregateRoot->aggregateVersion());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_instantiated_aggregate_root_when_replay_then_return_expected_info()
     {
         $aggregateId = Uuid::v4();
@@ -112,9 +105,7 @@ class AggregateRootTest extends TestCase
         $this->assertEquals($aggregateVersionInEvent, $aggregateRoot->aggregateVersion());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_none_events_when_reconstitute_then_exception()
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -123,9 +114,7 @@ class AggregateRootTest extends TestCase
         AggregateRootTested::reconstitute($aggregateId, ...[]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_none_events_when_replay_then_exception()
     {
         $this->expectException(\InvalidArgumentException::class);

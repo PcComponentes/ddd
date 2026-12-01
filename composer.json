@@ -27,29 +27,24 @@
     }
   },
   "require": {
-    "php": "^8.0",
+    "php": "^8.3",
     "ext-json": "*",
-    "ramsey/uuid": "^4.2"
+    "ramsey/uuid": "^4.7"
   },
   "require-dev": {
-    "phpunit/phpunit": "^9.0",
-    "phpro/grumphp": "^1.3",
-    "pccomponentes/coding-standard": "^1.2",
-    "php-parallel-lint/php-parallel-lint": "^1.2",
-    "phpstan/phpstan": "^0.12.82",
-    "sebastian/phpcpd": "^6.0"
+    "phpunit/phpunit": "^13.4",
+    "phpro/grumphp": "^2.27.2",
+    "pccomponentes/coding-standard": "^3.3.5",
+    "phpstan/phpstan": "^2.3"
   },
   "scripts": {
-    "post-install-cmd": [
-      "rm -rf .git/hooks",
-      "mkdir -p .git/hooks",
-      "cp -r ./config/hooks/* .git/hooks"
-    ]
+    "post-install-cmd": "vendor/bin/grumphp git:init",
+    "post-update-cmd": "vendor/bin/grumphp git:init"
   },
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "phpro/grumphp": true
+      "phpro/grumphp": false
     }
   }
 }

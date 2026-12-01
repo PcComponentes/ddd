@@ -11,11 +11,8 @@ use PcComponentes\Ddd\Util\Message\SimpleMessage;
 
 final class SimpleMessageStreamDeserializer implements SimpleMessageUnserializable
 {
-    private MessageMappingRegistry $registry;
-
-    public function __construct(MessageMappingRegistry $registry)
+    public function __construct(private MessageMappingRegistry $registry)
     {
-        $this->registry = $registry;
     }
 
     public function unserialize($message): SimpleMessage

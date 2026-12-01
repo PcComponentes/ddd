@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class StringValueObject implements ValueObject
 {
-    private string $value;
-
-    final private function __construct(string $value)
+    final private function __construct(private string $value)
     {
-        $this->value = $value;
     }
 
     public static function from(string $value): static
@@ -22,9 +19,9 @@ class StringValueObject implements ValueObject
         return $this->value;
     }
 
-    public function equalTo(StringValueObject $other): bool
+    public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $this->value === $other->value;
+        return static::class === $other::class && $this->value === $other->value;
     }
 
     final public function jsonSerialize(): string

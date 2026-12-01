@@ -1,4 +1,4 @@
 parameters:
-  checkMissingIterableValueType: false
-  excludes_analyse:
-    - %rootDir%/../../../tests/*
+  level: 5
+  paths:
+    - src

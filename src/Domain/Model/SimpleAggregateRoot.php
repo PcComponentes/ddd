@@ -8,6 +8,7 @@ use PcComponentes\Ddd\Util\Message\AggregateMessage;
 
 abstract class SimpleAggregateRoot
 {
+    // phpcs:ignore SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Preserve native serialization order.
     private Uuid $aggregateId;
     private array $events;
 

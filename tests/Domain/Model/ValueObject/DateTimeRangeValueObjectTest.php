@@ -5,11 +5,12 @@ namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeRangeValueObject;
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeValueObject;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 final class DateTimeRangeValueObjectTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function given_valid_range_when_ask_to_get_info_then_return_expected_info(): void
     {
         $range = DateTimeRangeValueObject::from(
@@ -21,7 +22,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         $this->assertEquals(DateTimeValueObject::from('2019-12-31 23:59:59'), $range->end());
     }
 
-    /** @test */
+    #[Test]
     public function given_invalid_range_when_creating_range_then_throw_exception(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -32,7 +33,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function given_equal_dates_when_creating_range_then_throw_exception(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -43,7 +44,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function given_expired_range_when_ask_if_expired_then_return_expected_info(): void
     {
         $range = DateTimeRangeValueObject::from(
@@ -56,7 +57,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         $this->assertFalse($range->isNotStarted());
     }
 
-    /** @test */
+    #[Test]
     public function given_in_date_range_when_ask_if_in_date_then_return_expected_info(): void
     {
         $range = DateTimeRangeValueObject::from(
@@ -69,7 +70,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         $this->assertFalse($range->isNotStarted());
     }
 
-    /** @test */
+    #[Test]
     public function given_not_started_range_when_ask_if_not_started_then_return_expected_info(): void
     {
         $range = DateTimeRangeValueObject::from(
@@ -82,7 +83,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         $this->assertTrue($range->isNotStarted());
     }
 
-    /** @test */
+    #[Test]
     public function given_two_equal_ranges_when_ask_to_check_equality_then_return_true(): void
     {
         $range = DateTimeRangeValueObject::from(
@@ -98,7 +99,7 @@ final class DateTimeRangeValueObjectTest extends TestCase
         $this->assertTrue($range->equalTo($other));
     }
 
-    /** @test */
+    #[Test]
     public function given_two_different_ranges_when_ask_to_check_equality_then_return_false(): void
     {
         $range = DateTimeRangeValueObject::from(

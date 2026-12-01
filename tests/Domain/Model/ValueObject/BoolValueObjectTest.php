@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\BoolValueObject;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class BoolValueObjectTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_true_when_ask_to_get_info_then_return_expected_info()
     {
         $bool = BoolValueObject::from(true);
@@ -20,9 +19,7 @@ class BoolValueObjectTest extends TestCase
         $this->assertTrue($bool->jsonSerialize());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_false_when_ask_to_get_info_then_return_expected_info()
     {
         $bool = BoolValueObject::from(false);

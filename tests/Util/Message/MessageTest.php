@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Util\Message;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class MessageTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_message_when_ask_to_name_and_version_and_type_then_return_expected_info()
     {
         MessageTested::set('example', 'v1', 'tested');
@@ -19,9 +18,7 @@ class MessageTest extends TestCase
         $this->assertEquals('tested', MessageTested::messageType());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_message_when_ask_to_serialize_then_return_expected_info()
     {
         MessageTested::set('example', 'v1', 'tested');
@@ -45,10 +42,7 @@ class MessageTest extends TestCase
         $this->assertEquals($expected, $tested->jsonSerialize());
     }
 
-    /**
-     * @test
-     *
-     */
+    #[Test]
     public function given_non_primitive_payload_when_ask_to_create_message_then_throw_exception()
     {
         $this->expectException(\InvalidArgumentException::class);

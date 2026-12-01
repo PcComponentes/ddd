@@ -21,7 +21,7 @@ class AggregateRootTested extends AggregateRoot
         return 'example';
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return null;
     }

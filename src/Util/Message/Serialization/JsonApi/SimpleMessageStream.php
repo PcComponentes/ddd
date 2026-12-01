@@ -5,15 +5,8 @@ namespace PcComponentes\Ddd\Util\Message\Serialization\JsonApi;
 
 final class SimpleMessageStream
 {
-    private string $messageId;
-    private string $messageName;
-    private string $payload;
-
-    public function __construct(string $messageId, string $messageName, string $payload)
+    public function __construct(private string $messageId, private string $messageName, private string $payload)
     {
-        $this->messageId = $messageId;
-        $this->messageName = $messageName;
-        $this->payload = $payload;
     }
 
     public function messageId(): string

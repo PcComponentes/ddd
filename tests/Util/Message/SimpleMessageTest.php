@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Util\Message;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class SimpleMessageTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_data_when_ask_to_create_message_then_create_it()
     {
         SimpleMessageTested::set('example', 'v1', 'tested');

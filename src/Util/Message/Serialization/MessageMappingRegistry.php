@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Util\Message\Serialization;
 
 final class MessageMappingRegistry
 {
-    private array $registry;
-
-    public function __construct(array $registry)
+    public function __construct(private array $registry)
     {
-        $this->registry = $registry;
     }
 
     public function __invoke(string $messageName): ?string

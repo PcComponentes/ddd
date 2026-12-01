@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Aplication;
 
 use PcComponentes\Ddd\Application\Command;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class CommandTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_command_when_ask_to_get_type_then_return_expected_info()
     {
         $this->assertEquals('command', Command::messageType());
