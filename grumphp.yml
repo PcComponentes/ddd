@@ -14,5 +14,4 @@ grumphp:
             whitelist_patterns:
                 - '/^src\/(.*)/'
             encoding: 'UTF-8'
-        phplint: ~
         phpunit: ~

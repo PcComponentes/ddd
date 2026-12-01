@@ -34,7 +34,7 @@ class CollectionValueObject implements \Iterator, \Countable, ValueObject
 
     public function valid(): bool
     {
-        return \array_key_exists($this->key(), $this->items);
+        return \array_key_exists($this->key() ?? '', $this->items);
     }
 
     public function rewind(): void
@@ -106,7 +106,7 @@ class CollectionValueObject implements \Iterator, \Countable, ValueObject
 
     public function first()
     {
-        return $this->items[\array_key_first($this->items)] ?? null;
+        return $this->items[\array_key_first($this->items) ?? ''] ?? null;
     }
 
     public function value(): array
