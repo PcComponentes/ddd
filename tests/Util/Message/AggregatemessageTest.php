@@ -6,13 +6,12 @@ namespace PcComponentes\Ddd\Tests\Util\Message;
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeValueObject;
 use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class AggregatemessageTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_message_when_ask_to_serialize_then_return_expected_info()
     {
         AggregateMessageTested::set('example', 'v1', 'tested');

@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Domain\Model;
 
 use PcComponentes\Ddd\Domain\Model\Snapshot;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class SnapshotTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_query_when_ask_to_get_type_then_return_expected_info()
     {
         $this->assertEquals('snapshot', Snapshot::messageType());

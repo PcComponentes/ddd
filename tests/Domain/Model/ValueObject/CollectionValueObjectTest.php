@@ -5,11 +5,13 @@ namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\CollectionValueObject;
 use PcComponentes\Ddd\Domain\Model\ValueObject\FloatValueObject;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class CollectionValueObjectTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function given_empty_collection_when_ask_to_get_info_then_return_expected_info()
     {
         $collection = CollectionValueObject::from([]);
@@ -18,7 +20,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertTrue($collection->isEmpty());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_get_info_then_return_expected_info()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -27,7 +29,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertFalse($collection->isEmpty());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_reduce_then_return_expected_info()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -39,7 +41,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals('1234', $reduced);
     }
 
-    /** @test */
+    #[Test]
     public function given_integerish_collection_when_ask_to_sort_then_return_new_sorted_collection()
     {
         $collection = CollectionValueObject::from([5, 1, 4, 2, 3]);
@@ -51,7 +53,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals([1, 2, 3, 4, 5], $sorted->jsonSerialize());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_sort_then_return_new_sorted_collection()
     {
         $collection = CollectionValueObject::from(['5a', '1', '4', '2', '3']);
@@ -71,7 +73,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals(['1', '2', '3', '4', '5a'], $sorted->jsonSerialize());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_filter_then_return_expected_info()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -82,7 +84,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals([1, 3, 4], $newCollection->jsonSerialize());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_walk_then_iterate_for_all_items()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -96,7 +98,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals([1, 2, 3, 4], $iterated);
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_iterate_with_foreach_then_keep_items_and_keys()
     {
         $collection = CollectionValueObject::from(['a' => 1, 'b' => 2]);
@@ -109,7 +111,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals(['a' => 1, 'b' => 2], $iterated);
     }
 
-    /** @test */
+    #[Test]
     public function given_two_identical_collections_when_ask_to_check_equality_then_return_true()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -118,7 +120,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertTrue($collection->equalTo($other));
     }
 
-    /** @test */
+    #[Test]
     public function given_two_different_collections_when_ask_to_check_equality_then_return_false()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -127,7 +129,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertFalse($collection->equalTo($other));
     }
 
-    public function equivalentCollectionValues(): array
+    public static function equivalentCollectionValues(): array
     {
         $objet1 = new ObjectMock(2, 'paodpada');
         $objet2 = new ObjectMock(19, 'adsdaadsads');
@@ -157,10 +159,8 @@ class CollectionValueObjectTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider equivalentCollectionValues
-     */
+    #[Test]
+    #[DataProvider('equivalentCollectionValues')]
     public function given_two_equivalent_collections_when_ask_to_check_equivalency_then_return_true(
         array $collection,
         array $other,
@@ -171,7 +171,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertTrue($collection->equivalentTo($other));
     }
 
-    public function differentCollectionValues(): array
+    public static function differentCollectionValues(): array
     {
         return [
             [[1, 2, 3, 4], [1, 2, 3, 5]],
@@ -195,10 +195,8 @@ class CollectionValueObjectTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider differentCollectionValues
-     */
+    #[Test]
+    #[DataProvider('differentCollectionValues')]
     public function given_two_different_collections_when_ask_to_check_equivalency_then_return_false(
         array $collection,
         array $other,
@@ -209,7 +207,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertFalse($collection->equivalentTo($other));
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_add_item_then_return_new_collection()
     {
         $collection = CollectionValueObjectTested::from([1, 2, 3, 4]);
@@ -219,7 +217,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals([1, 2, 3, 4, 5], $newCollection->jsonSerialize());
     }
 
-    /** @test */
+    #[Test]
     public function given_collection_when_ask_to_remove_item_then_return_new_collection()
     {
         $collection = CollectionValueObjectTested::from([1, 2, 3, 4]);
@@ -229,7 +227,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals([1, 2, 4], $newCollection->jsonSerialize());
     }
 
-    /** @test */
+    #[Test]
     public function given_an_empty_collection_when_ask_to_obtain_current_item_then_return_null()
     {
         $collection = CollectionValueObject::from([]);
@@ -237,7 +235,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertNull($collection->current());
     }
 
-    /** @test */
+    #[Test]
     public function given_a_collection_when_ask_to_obtain_current_item_then_return_expected_item()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -249,7 +247,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertSame(2, $collection->current());
     }
 
-    /** @test */
+    #[Test]
     public function given_an_empty_collection_when_ask_to_obtain_first_item_then_return_null()
     {
         $collection = CollectionValueObjectTested::from([]);
@@ -258,7 +256,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals(null, $item);
     }
 
-    /** @test */
+    #[Test]
     public function given_a_hash_map_collection_when_ask_to_obtain_first_item_then_return_first_item()
     {
         $firstItem = 1;
@@ -269,7 +267,7 @@ class CollectionValueObjectTest extends TestCase
         $this->assertEquals($firstItem, $item);
     }
 
-    /** @test */
+    #[Test]
     public function given_a_collection_when_ask_to_obtain_first_item_then_return_first_item()
     {
         $firstItem = 1;

@@ -5,13 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class DateTimeRangeValueObject implements ValueObject
 {
-    private DateTimeValueObject $start;
-    private DateTimeValueObject $end;
-
-    final private function __construct(DateTimeValueObject $start, DateTimeValueObject $end)
+    final private function __construct(private DateTimeValueObject $start, private DateTimeValueObject $end)
     {
-        $this->start = $start;
-        $this->end = $end;
     }
 
     public static function from(DateTimeValueObject $start, DateTimeValueObject $end): static
@@ -50,7 +45,7 @@ class DateTimeRangeValueObject implements ValueObject
         return DateTimeValueObject::now() < $this->start;
     }
 
-    public function equalTo(DateTimeRangeValueObject $another): bool
+    public function equalTo(self $another): bool
     {
         return $this->start->getTimestamp() === $another->start->getTimestamp()
             && $this->end->getTimestamp() === $another->end->getTimestamp();

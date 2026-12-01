@@ -13,19 +13,14 @@ use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
 
 final class AggregateMessageStreamDeserializer implements AggregateMessageUnserializable
 {
-    private const FORMAT_DECIMALS = [
+    private const array FORMAT_DECIMALS = [
         'U' => 0,
         'U.v' => 3,
         'U.u' => 6,
     ];
 
-    private MessageMappingRegistry $registry;
-    private string $occurredOnFormat;
-
-    public function __construct(MessageMappingRegistry $registry, string $occurredOnFormat = 'U')
+    public function __construct(private MessageMappingRegistry $registry, private string $occurredOnFormat = 'U')
     {
-        $this->registry = $registry;
-        $this->occurredOnFormat = $occurredOnFormat;
     }
 
     public function unserialize($message): AggregateMessage

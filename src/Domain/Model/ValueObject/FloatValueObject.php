@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class FloatValueObject implements ValueObject
 {
-    private float $value;
-
-    final private function __construct(float $value)
+    final private function __construct(private float $value)
     {
-        $this->value = $value;
     }
 
     public static function from(float $value): static
@@ -22,14 +19,14 @@ class FloatValueObject implements ValueObject
         return $this->value;
     }
 
-    public function equalTo(FloatValueObject $other): bool
+    public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $other->value === $this->value;
+        return static::class === $other::class && $other->value === $this->value;
     }
 
-    public function isBiggerThan(FloatValueObject $other): bool
+    public function isBiggerThan(self $other): bool
     {
-        return static::class === \get_class($other) && $this->value > $other->value;
+        return static::class === $other::class && $this->value > $other->value;
     }
 
     final public function jsonSerialize(): float

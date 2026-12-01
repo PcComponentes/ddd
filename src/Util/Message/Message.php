@@ -7,14 +7,9 @@ use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 
 abstract class Message implements \JsonSerializable
 {
-    private Uuid $messageId;
-    private array $payload;
-
-    protected function __construct(Uuid $messageId, array $payload)
+    protected function __construct(private Uuid $messageId, private array $payload)
     {
-        $this->assertPrimitivePayload($payload);
-        $this->messageId = $messageId;
-        $this->payload = $payload;
+        \array_walk($payload, $this->assertPrimitivePayloadItem(...), 'payload');
     }
 
     abstract public static function messageName(): string;
@@ -46,28 +41,23 @@ abstract class Message implements \JsonSerializable
         ];
     }
 
-    private function assertPrimitivePayload(array &$payload, string $index = 'payload'): void
+    private function assertPrimitivePayloadItem(mixed $item, int|string $key, string $path): void
     {
-        \array_walk(
-            $payload,
-            function ($item, $currentIndex) use ($index) {
-                $newIndex = "{$index}.{$currentIndex}";
+        $itemPath = "{$path}.{$key}";
 
-                if (true === \is_object($item)) {
-                    throw new \InvalidArgumentException(
-                        \sprintf(
-                            'Attribute %s is an object. Payload parameters only can be primitive.',
-                            $newIndex,
-                        ),
-                    );
-                }
+        if (true === \is_object($item)) {
+            throw new \InvalidArgumentException(
+                \sprintf(
+                    'Attribute %s is an object. Payload parameters only can be primitive.',
+                    $itemPath,
+                ),
+            );
+        }
 
-                if (true !== \is_array($item)) {
-                    return;
-                }
+        if (false === \is_array($item)) {
+            return;
+        }
 
-                $this->assertPrimitivePayload($item, $newIndex);
-            },
-        );
+        \array_walk($item, $this->assertPrimitivePayloadItem(...), $itemPath);
     }
 }

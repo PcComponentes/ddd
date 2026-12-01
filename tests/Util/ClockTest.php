@@ -5,13 +5,12 @@ namespace PcComponentes\Ddd\Tests\Util;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeValueObject;
 use PcComponentes\Ddd\Util\Clock;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class ClockTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_date_string_when_ask_to_create_date_then_return_date_instance()
     {
         $dateStr = '2018-01-01 12:12:12';
@@ -20,9 +19,7 @@ class ClockTest extends TestCase
         $this->assertEquals('UTC', $date->getTimezone()->getName());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_nothig_when_ask_to_create_date_now_then_return_date_instance()
     {
         $expectedNow = new \DateTimeImmutable('now');
@@ -31,9 +28,7 @@ class ClockTest extends TestCase
         $this->assertEquals($expectedNow->getTimestamp(), $dateNow->getTimestamp());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_fake_date_when_ask_to_create_date_now_then_return_fake_date_instance()
     {
         $expectedNow = DateTimeValueObject::from('2018-01-01 00:00:00');

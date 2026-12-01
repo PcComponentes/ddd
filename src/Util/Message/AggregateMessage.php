@@ -9,22 +9,14 @@ use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
 
 abstract class AggregateMessage extends Message
 {
-    private AggregateId $aggregateId;
-    private DateTimeValueObject $occurredOn;
-    private int $aggregateVersion;
-
     final protected function __construct(
         Uuid $messageId,
-        AggregateId $aggregateId,
-        int $aggregateVersion,
-        DateTimeValueObject $occurredOn,
-        array $payload
+        private AggregateId $aggregateId,
+        private int $aggregateVersion,
+        private DateTimeValueObject $occurredOn,
+        array $payload,
     ) {
         parent::__construct($messageId, $payload);
-
-        $this->aggregateId = $aggregateId;
-        $this->aggregateVersion = $aggregateVersion;
-        $this->occurredOn = $occurredOn;
     }
 
     final public static function fromPayload(
@@ -32,7 +24,7 @@ abstract class AggregateMessage extends Message
         AggregateId $aggregateId,
         DateTimeValueObject $occurredOn,
         array $payload,
-        int $aggregateVersion = 0
+        int $aggregateVersion = 0,
     ): static {
         $message = new static($messageId, $aggregateId, $aggregateVersion, $occurredOn, $payload);
         $message->assertPayload();

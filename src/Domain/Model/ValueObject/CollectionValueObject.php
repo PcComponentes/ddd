@@ -12,16 +12,9 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
  */
 class CollectionValueObject implements \IteratorAggregate, \Countable, ValueObject
 {
-    /**
-     * @var array<TKey, TValue>
-     * Typed collection items.
-     */
-    private array $items;
-
     /** @param array<TKey, TValue> $items */
-    final private function __construct(array $items)
+    final private function __construct(private array $items)
     {
-        $this->items = $items;
     }
 
     public static function from(array $items): static
@@ -58,7 +51,7 @@ class CollectionValueObject implements \IteratorAggregate, \Countable, ValueObje
 
     public function valid(): bool
     {
-        return \array_key_exists($this->key(), $this->items);
+        return \array_key_exists($this->key() ?? '', $this->items);
     }
 
     public function rewind(): void
@@ -125,7 +118,7 @@ class CollectionValueObject implements \IteratorAggregate, \Countable, ValueObje
 
     public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $this->items == $other->items;
+        return static::class === $other::class && $this->items == $other->items;
     }
 
     public function equivalentTo(self $other): bool
@@ -151,7 +144,7 @@ class CollectionValueObject implements \IteratorAggregate, \Countable, ValueObje
     /** @return TValue|null */
     public function first()
     {
-        return $this->items[\array_key_first($this->items)] ?? null;
+        return $this->items[\array_key_first($this->items) ?? ''] ?? null;
     }
 
     /** @return array<TKey, TValue> */

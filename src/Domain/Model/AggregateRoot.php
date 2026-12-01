@@ -7,15 +7,11 @@ use PcComponentes\Ddd\Domain\Model\ValueObject\Uuid;
 
 abstract class AggregateRoot implements \JsonSerializable
 {
-    private Uuid $aggregateId;
     private array $events;
-    private int $aggregateVersion;
 
-    final protected function __construct(Uuid $aggregateId, int $aggregateVersion = 0)
+    final protected function __construct(private Uuid $aggregateId, private int $aggregateVersion = 0)
     {
-        $this->aggregateId = $aggregateId;
         $this->events = [];
-        $this->aggregateVersion = $aggregateVersion;
     }
 
     final public static function reconstitute(Uuid $id, DomainEvent ...$events): static
@@ -80,7 +76,7 @@ abstract class AggregateRoot implements \JsonSerializable
                 );
             }
 
-            $class = \explode('\\', \get_class($event));
+            $class = \explode('\\', $event::class);
             $className = \end($class);
             $method = 'apply' . $className;
             $this->$method($event);

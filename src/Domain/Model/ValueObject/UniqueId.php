@@ -5,7 +5,7 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class UniqueId extends StringValueObject
 {
-    private const VALID_PATTERN = '/^[A-Z0-9]{10}$/';
+    private const string VALID_PATTERN = '/^[A-Z0-9]{10}$/';
 
     public static function from(string $value): static
     {

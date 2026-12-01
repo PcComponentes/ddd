@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\FloatValueObject;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class FloatValueObjectTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_float_value_when_ask_to_get_info_then_return_expected_info_blasdlasldasldlasdlasdlasdlasldasldlasdlas()
     {
         $float = FloatValueObject::from(\M_PI);
@@ -19,9 +18,7 @@ class FloatValueObjectTest extends TestCase
         $this->assertEquals(\M_PI, $float->jsonSerialize());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_two_identical_floats_when_ask_to_check_equality_then_return_true()
     {
         $float = FloatValueObject::from(\M_PI);
@@ -30,9 +27,7 @@ class FloatValueObjectTest extends TestCase
         $this->assertTrue($float->equalTo($other));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_two_different_floats_when_ask_to_check_equality_then_return_false()
     {
         $float = FloatValueObject::from(\M_PI);

@@ -1,11 +1,12 @@
 grumphp:
+    git_hook_variables:
+        EXEC_GRUMPHP_COMMAND: 'docker compose run -T --rm --no-deps php'
     tasks:
         composer:
             strict: true
         phpstan:
-            autoload_file: phpstan.neon
-            configuration: ~
-            level: 5
+            configuration: phpstan.neon
+            use_grumphp_paths: false
         jsonlint: ~
         phpcs:
             standard:
@@ -13,5 +14,4 @@ grumphp:
             whitelist_patterns:
                 - '/^src\/(.*)/'
             encoding: 'UTF-8'
-        phplint: ~
         phpunit: ~

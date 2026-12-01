@@ -5,9 +5,9 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class DateValueObject extends \DateTimeImmutable implements ValueObject
 {
-    private const TIME_ZONE = 'UTC';
-    private const TIME_FORMAT = 'Y-m-d';
-    private const FORMAT = 'Y-m-d';
+    private const string TIME_ZONE = 'UTC';
+    private const string TIME_FORMAT = 'Y-m-d';
+    private const string FORMAT = 'Y-m-d';
 
     final private function __construct($time, $timezone)
     {
@@ -39,7 +39,7 @@ class DateValueObject extends \DateTimeImmutable implements ValueObject
     final public static function createFromFormat(
         string $format,
         string $datetime,
-        ?\DateTimeZone $timezone = null
+        ?\DateTimeZone $timezone = null,
     ): static {
         $datetime = parent::createFromFormat($format, $datetime, $timezone);
 

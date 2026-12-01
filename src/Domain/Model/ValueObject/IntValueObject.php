@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class IntValueObject implements ValueObject
 {
-    private int $value;
-
-    final private function __construct(int $value)
+    final private function __construct(private int $value)
     {
-        $this->value = $value;
     }
 
     public static function from(int $value): static
@@ -22,14 +19,14 @@ class IntValueObject implements ValueObject
         return $this->value;
     }
 
-    public function equalTo(IntValueObject $other): bool
+    public function equalTo(self $other): bool
     {
-        return static::class === \get_class($other) && $this->value === $other->value;
+        return static::class === $other::class && $this->value === $other->value;
     }
 
-    public function isBiggerThan(IntValueObject $other): bool
+    public function isBiggerThan(self $other): bool
     {
-        return static::class === \get_class($other) && $this->value > $other->value;
+        return static::class === $other::class && $this->value > $other->value;
     }
 
     final public function jsonSerialize(): int

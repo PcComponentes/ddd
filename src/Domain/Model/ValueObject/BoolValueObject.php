@@ -5,11 +5,8 @@ namespace PcComponentes\Ddd\Domain\Model\ValueObject;
 
 class BoolValueObject implements ValueObject
 {
-    private bool $value;
-
-    final private function __construct(bool $value)
+    final private function __construct(private bool $value)
     {
-        $this->value = $value;
     }
 
     public static function from(bool $value): static
