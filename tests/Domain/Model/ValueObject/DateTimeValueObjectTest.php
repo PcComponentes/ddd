@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace PcComponentes\Ddd\Tests\Domain\Model\ValueObject;
 
 use PcComponentes\Ddd\Domain\Model\ValueObject\DateTimeValueObject;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class DateTimeValueObjectTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function given_date_when_ask_to_get_info_then_return_expected_info()
     {
         $expectedValue = '2000-01-02T03:04:05+00:00';
@@ -19,9 +18,7 @@ class DateTimeValueObjectTest extends TestCase
         $this->assertEquals($expectedValue, $datetime->value());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function given_date_in_timestamp_with_microseconds_when_ask_to_get_info_then_return_expected_info()
     {
         $dateTimeMicroSeconds = '1663839726.123456';
