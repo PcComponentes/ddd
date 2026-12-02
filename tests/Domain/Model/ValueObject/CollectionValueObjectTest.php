@@ -99,6 +99,19 @@ class CollectionValueObjectTest extends TestCase
     }
 
     #[Test]
+    public function given_collection_when_iterate_with_foreach_then_keep_items_and_keys()
+    {
+        $collection = CollectionValueObject::from(['a' => 1, 'b' => 2]);
+        $iterated = [];
+
+        foreach ($collection as $key => $item) {
+            $iterated[$key] = $item;
+        }
+
+        $this->assertEquals(['a' => 1, 'b' => 2], $iterated);
+    }
+
+    #[Test]
     public function given_two_identical_collections_when_ask_to_check_equality_then_return_true()
     {
         $collection = CollectionValueObject::from([1, 2, 3, 4]);
@@ -212,6 +225,26 @@ class CollectionValueObjectTest extends TestCase
 
         $this->assertEquals([1, 2, 3, 4], $collection->jsonSerialize());
         $this->assertEquals([1, 2, 4], $newCollection->jsonSerialize());
+    }
+
+    #[Test]
+    public function given_an_empty_collection_when_ask_to_obtain_current_item_then_return_null()
+    {
+        $collection = CollectionValueObject::from([]);
+
+        $this->assertNull($collection->current());
+    }
+
+    #[Test]
+    public function given_a_collection_when_ask_to_obtain_current_item_then_return_expected_item()
+    {
+        $collection = CollectionValueObject::from([1, 2, 3, 4]);
+
+        $this->assertSame(1, $collection->current());
+
+        $collection->next();
+
+        $this->assertSame(2, $collection->current());
     }
 
     #[Test]

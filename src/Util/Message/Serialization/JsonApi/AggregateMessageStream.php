@@ -5,29 +5,14 @@ namespace PcComponentes\Ddd\Util\Message\Serialization\JsonApi;
 
 final class AggregateMessageStream
 {
-    // phpcs:disable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Preserve native serialization order.
-    private string $messageId;
-    private string $aggregateId;
-    private float $occurredOn;
-    private string $messageName;
-    private string $payload;
-    private int $aggregateVersion;
-    // phpcs:enable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion
-
     public function __construct(
-        string $messageId,
-        string $aggregateId,
-        float $occurredOn,
-        string $messageName,
-        int $aggregateVersion,
-        string $payload,
+        private string $messageId,
+        private string $aggregateId,
+        private float $occurredOn,
+        private string $messageName,
+        private int $aggregateVersion,
+        private string $payload,
     ) {
-        $this->messageId = $messageId;
-        $this->aggregateId = $aggregateId;
-        $this->occurredOn = $occurredOn;
-        $this->messageName = $messageName;
-        $this->payload = $payload;
-        $this->aggregateVersion = $aggregateVersion;
     }
 
     public function messageId(): string

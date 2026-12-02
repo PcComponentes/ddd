@@ -27,7 +27,7 @@
     }
   },
   "require": {
-    "php": "^8.3",
+    "php": "^8.4",
     "ext-json": "*",
     "ramsey/uuid": "^4.7"
   },

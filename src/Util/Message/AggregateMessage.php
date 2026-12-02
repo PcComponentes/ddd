@@ -9,24 +9,14 @@ use PcComponentes\Ddd\Util\Message\ValueObject\AggregateId;
 
 abstract class AggregateMessage extends Message
 {
-    // phpcs:disable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Preserve assignment after validation and native serialization order.
-    private AggregateId $aggregateId;
-    private DateTimeValueObject $occurredOn;
-    private int $aggregateVersion;
-    // phpcs:enable SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion
-
     final protected function __construct(
         Uuid $messageId,
-        AggregateId $aggregateId,
-        int $aggregateVersion,
-        DateTimeValueObject $occurredOn,
+        private AggregateId $aggregateId,
+        private int $aggregateVersion,
+        private DateTimeValueObject $occurredOn,
         array $payload,
     ) {
         parent::__construct($messageId, $payload);
-
-        $this->aggregateId = $aggregateId;
-        $this->aggregateVersion = $aggregateVersion;
-        $this->occurredOn = $occurredOn;
     }
 
     final public static function fromPayload(

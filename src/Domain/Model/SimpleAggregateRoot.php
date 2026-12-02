@@ -8,13 +8,10 @@ use PcComponentes\Ddd\Util\Message\AggregateMessage;
 
 abstract class SimpleAggregateRoot
 {
-    // phpcs:ignore SlevomatCodingStandard.Classes.RequireConstructorPropertyPromotion -- Preserve native serialization order.
-    private Uuid $aggregateId;
     private array $events;
 
-    final protected function __construct(Uuid $aggregateId)
+    final protected function __construct(private Uuid $aggregateId)
     {
-        $this->aggregateId = $aggregateId;
         $this->events = [];
     }
 
